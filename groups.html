@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>إدارة الجروبات</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>إدارة الجروبات</h1>
+
+  <p>⏰ كل الجلسات الساعة 10 مساءً</p>
+
+  <ul style="line-height:2">
+    <div class="card">السبت – (0 / 10)</div>
+<div class="card">الأحد – (0 / 10)</div>
+<div class="card">الاثنين – (0 / 10)</div>
+<div class="card">الثلاثاء – (0 / 10)</div>
+<div class="card">الأربعاء – (0 / 10)</div>
+<div class="card">الخميس – (0 / 10)</div>
+  </ul>
+
+  <button onclick="location.href='dashboard.html'">رجوع</button>
+</div>
+<input id="groupName" placeholder="اسم الجروب">
+<button onclick="addGroup()">إضافة</button>
+
+<ul id="groupsList"></ul>
+
+<script type="module">
+  import { collection, addDoc, getDocs } 
+  from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+  window.addGroup = async () => {
+    const name = document.getElementById("groupName").value;
+    await addDoc(collection(db, "groups"), {
+      name,
+      createdAt: new Date()
+    });
+    loadGroups();
+  };
+
+  async function loadGroups() {
+    const snap = await getDocs(collection(db, "groups"));
+    document.getElementById("groupsList").innerHTML = "";
+    snap.forEach(doc => {
+      document.getElementById("groupsList").innerHTML +=
+        `<li>${doc.data().name}</li>`;
+    });
+  }
+
+  loadGroups();
+</script>
+
+</body>
+<div class="header">🧠 دكتور فرويد – منصة الدعم النفسي</div>
+</html>

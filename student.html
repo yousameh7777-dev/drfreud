@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>دخول الطلبة</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>دخول الجلسة</h1>
+
+  <input placeholder="اكتب اسمك المستعار">
+  <input type="file">
+
+  <button onclick="enterSession()">دخول</button>
+</div>
+<script>
+function enterSession() {
+  const name = document.querySelector("input").value;
+  if (name.trim() === "") {
+    alert("من فضلك اكتب اسمك المستعار");
+    return;
+  }
+  window.location.href = "session.html";
+}
+</script>
+</body>
+<div class="header">🧠 دكتور فرويد – منصة الدعم النفسي</div>
+</html>

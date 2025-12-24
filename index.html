@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>دكتور فرويد</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>مرحبًا بك</h1>
+<p>
+مساحة آمنة للحديث عن المشاكل الحقيقية  
+<br>بكل خصوصية وبدون أحكام
+</p>
+
+<button onclick="location.href='admin.html'">دخول دكتور فرويد</button>
+<button onclick="location.href='student.html'">دخول الطلبة</button>
+
+<a href="about.html">أنا مين؟</a>
+  </div>
+</div>
+
+</body>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+  import { getAuth } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+  import { getFirestore } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "API_KEY",
+    authDomain: "PROJECT_ID.firebaseapp.com",
+    projectId: "PROJECT_ID",
+    storageBucket: "PROJECT_ID.appspot.com",
+    messagingSenderId: "SENDER_ID",
+    appId: "APP_ID"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  window.auth = getAuth(app);
+  window.db = getFirestore(app);
+</script>
+
+<div class="header">🧠 دكتور فرويد – منصة الدعم النفسي</div>
+</html>

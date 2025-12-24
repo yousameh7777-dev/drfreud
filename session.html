@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>الجلسة</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>جلسة دكتور فرويد</h1>
+
+<p>🕙 الجلسة تبدأ الساعة 10 مساءً</p>
+
+<div class="card">
+  <button id="micBtn">🎙️ تشغيل المايك</button>
+  <button id="muteBtn">🔇 كتم</button>
+  <button id="handBtn">✋ رفع يد</button>
+</div>
+
+<div class="card">
+  <p id="status">الحالة: صامت</p>
+</div>
+
+<audio id="localAudio" autoplay muted></audio>
+
+  <button onclick="location.href='index.html'">خروج</button>
+</div>
+<script>
+let localStream = null;
+let micOn = false;
+
+const micBtn = document.getElementById("micBtn");
+const muteBtn = document.getElementById("muteBtn");
+const handBtn = document.getElementById("handBtn");
+const statusText = document.getElementById("status");
+const localAudio = document.getElementById("localAudio");
+
+// تشغيل المايك
+micBtn.onclick = async () => {
+  if (!localStream) {
+    try {
+      localStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      localAudio.srcObject = localStream;
+      micOn = true;
+      statusText.textContent = "الحالة: المايك شغال 🎙️";
+    } catch (e) {
+      alert("لم يتم السماح بالمايك");
+    }
+  }
+};
+
+// كتم المايك
+muteBtn.onclick = () => {
+  if (!localStream) return;
+  localStream.getAudioTracks().forEach(track => {
+    track.enabled = !track.enabled;
+    micOn = track.enabled;
+  });
+  statusText.textContent = micOn ? "الحالة: المايك شغال 🎙️" : "الحالة: مكتوم 🔇";
+};
+
+// رفع يد (واجهة فقط)
+handBtn.onclick = () => {
+  alert("✋ تم رفع يدك – في انتظار الإذن");
+};
+</script>
+</body>
+<div class="header">🧠 دكتور فرويد – منصة الدعم النفسي</div>
+</html>

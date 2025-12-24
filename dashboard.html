@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>لوحة دكتور فرويد</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- الهيدر -->
+  <div class="header">🧠 دكتور فرويد | منصة الدعم النفسي</div>
+
+  <!-- الكونتينر -->
+  <div class="container">
+    <h1>مرحبًا دكتور فرويد 🧠</h1>
+
+    <p style="text-align:center; line-height:2">
+      أنت الآن داخل لوحة التحكم<br>
+      من هنا ستتحكم في الجروبات، الطلبة، والصلاحيات
+    </p>
+
+    <button onclick="location.href='groups.html'">إدارة الجروبات</button>
+    <button onclick="location.href='chat.html'">الشات</button>
+
+    <!-- 👇👇👇 هنا بالظبط تحط زر كتم الجميع -->
+    <button onclick="alert('تم كتم الجميع (محليًا)')">🔒 كتم الجميع</button>
+
+    <button onclick="logout()">تسجيل خروج</button>
+  </div>
+
+  <script type="module">
+    import { signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+    window.logout = () => {
+      signOut(auth).then(() => location.href = "index.html");
+    };
+  </script>
+
+</body>
+<div class="header">🧠 دكتور فرويد – منصة الدعم النفسي</div>
+</html>
